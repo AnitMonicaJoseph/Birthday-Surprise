@@ -27,6 +27,7 @@ import {
   BALLOON_WISHES,
   SPECIAL_BALLOON_ID,
   SPECIAL_BALLOON_WISH,
+  SURPRISE_UNLOCK_TIMESTAMP,
 } from '@/constants/birthday-data';
 import { BirthdayWish } from '@/types/birthday';
 import { useBackgroundMusic } from '@/hooks/use-background-music';
@@ -68,6 +69,9 @@ export default function BirthdayBalloonGameScreen() {
 
   const navigateToPage = useCallback((page: AppPage) => {
     const targetIdx = PAGE_ORDER.indexOf(page);
+    if (targetIdx > 0 && Date.now() < SURPRISE_UNLOCK_TIMESTAMP) {
+      return;
+    }
     setMaxUnlockedIndex((prev) => Math.max(prev, targetIdx));
     setCurrentPage(page);
   }, []);

@@ -131,3 +131,6 @@ export const ALL_BALLOON_WISHES: BirthdayWish[] = [
   ...BALLOON_WISHES,
   SPECIAL_BALLOON_WISH,
 ];
+
+// Target Birthday: 24/04/2027 12:00 AM Midnight (month is 0-indexed: 3 = April)
+export const SURPRISE_UNLOCK_TIMESTAMP = new Date(2027, 3, 24, 0, 0, 0).getTime();
